@@ -14,6 +14,7 @@ import {
 } from '@stripe/react-stripe-js';
 import { CheckoutProvider } from './CheckoutProvider';
 import { useCart } from '@/hooks/useCart';
+import { useGuestCheckout } from '@/hooks/useGuestCheckout';
 import { isFreeShippingPackageCart } from '@/lib/freeShippingPack';
 import { useAuth } from '@/context/AuthContext';
 import HeaderAndBreadcrumbs from '@/components/HeaderAndBreadcrumbs';
@@ -519,10 +520,12 @@ const CheckoutPage = () => {
   const freeShippingPackCart = isFreeShippingPackageCart(cartItems);
   const brandGreen = '#556822';
 
-  // Redirect non-authenticated guests to login
+  const { enabled: guestCheckoutEnabled, loading: guestFlagLoading } = useGuestCheckout();
+
+  // Without an account, go to login unless guest checkout is enabled.
   useEffect(() => {
-    if (authLoading) return; // Wait for auth check to complete
-    if (!user) {
+    if (authLoading || guestFlagLoading) return; // Wait for auth check and the guest-checkout flag
+    if (!user && !guestCheckoutEnabled) {
       const target = pathname || '/checkout';
       if (typeof window !== 'undefined') {
         try {
@@ -533,7 +536,7 @@ const CheckoutPage = () => {
       }
       router.push(`/auth/login?redirect=${encodeURIComponent(target)}`);
     }
-  }, [user, authLoading, router, pathname]);
+  }, [user, authLoading, guestFlagLoading, guestCheckoutEnabled, router, pathname]);
 
   // Pre-populate email from authenticated user
   useEffect(() => {
@@ -2035,7 +2038,7 @@ const CheckoutPage = () => {
     }
   }, [cartItems.length]);
 
-  if (authLoading || !user) {
+  if (authLoading || guestFlagLoading || (!user && !guestCheckoutEnabled)) {
     return (
       <div className="min-h-screen bg-gray-50">
         <HeaderAndBreadcrumbs />
@@ -2055,7 +2058,15 @@ const CheckoutPage = () => {
       <HeaderAndBreadcrumbs />
 
       <main className="max-w-7xl mx-auto px-4 py-8">
-        <h1 className="text-4xl font-black text-[#556822] mb-10 font-[agrandir]">{t('title')}</h1>
+        <h1 className={`text-4xl font-black text-[#556822] font-[agrandir] ${user ? 'mb-10' : 'mb-4'}`}>{t('title')}</h1>
+        {!user && (
+          <p className="mb-8 text-sm text-gray-600">
+            {t('guestNotice')}{' '}
+            <a href={`/${locale}/auth/login?redirect=${encodeURIComponent(pathname || '/checkout')}`} className="font-bold text-[#556822] underline">
+              {t('guestLogin')}
+            </a>
+          </p>
+        )}
 
         {statusBanner && (
           <div

@@ -1260,6 +1260,8 @@
     }
   },
   "Checkout": {
+    "guestNotice": "Commande sans compte : il vous suffit de renseigner vos coordonnées ci-dessous. Vous avez déjà un compte ?",
+    "guestLogin": "Se connecter",
     "title": "Paiement",
     "breadcrumb": {
       "backToCart": "Retour au panier",

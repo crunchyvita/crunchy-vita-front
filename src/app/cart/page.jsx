@@ -8,6 +8,7 @@ import HeaderAndBreadcrumbs from '@/components/HeaderAndBreadcrumbs';
 import Footer from '@/components/footer';
 import PromoBadge from '@/components/PromoBadge';
 import FreeShippingProgress from '@/components/FreeShippingProgress';
+import { fetchGuestCheckoutEnabled } from '@/hooks/useGuestCheckout';
 import { isFreeShippingPackageCart } from '@/lib/freeShippingPack';
 import { Trash2, Plus, Minus, ShoppingBag, ArrowRight, AlertCircle, Gift } from 'lucide-react';
 import Link from 'next/link';
@@ -283,11 +284,12 @@ export default function CartPage() {
   const displayedCartShipping = 0;
   const displayedCartTotal = Number(subtotal || 0) + displayedCartShipping;
 
-  const handleCheckoutClick = () => {
+  const handleCheckoutClick = async () => {
     const checkoutPath = '/checkout';
     if (authLoading) return;
 
-    if (!user) {
+    // Guests go straight to checkout when ordering without an account is enabled.
+    if (!user && !(await fetchGuestCheckoutEnabled())) {
       if (typeof window !== 'undefined') {
         try {
           window.sessionStorage.setItem('postLoginRedirect', checkoutPath);

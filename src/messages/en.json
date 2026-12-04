@@ -1236,6 +1236,8 @@
     }
   },
   "Checkout": {
+    "guestNotice": "No account needed: just fill in your details below. Already have an account?",
+    "guestLogin": "Sign in",
     "title": "Checkout",
     "breadcrumb": {
       "backToCart": "Back to cart",
