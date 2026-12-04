@@ -12,8 +12,8 @@ export default function ChristmasHat({ children }) {
       <svg
         aria-hidden="true"
         viewBox="0 0 100 80"
-        className="pointer-events-none absolute"
-        style={{ left: '-5%', top: '13%', width: '27%', transform: 'rotate(-18deg)' }}
+        className="cv-santa-hat pointer-events-none absolute"
+        style={{ left: '-1%', top: '9%', width: '40%' }}
       >
         <path d="M14 62 C 22 30, 48 6, 78 14 C 70 24, 66 40, 70 60 Z" fill="#C62828" />
         <path d="M58 14 C 66 10, 74 10, 78 14 C 72 18, 66 22, 62 30 Z" fill="#9B1C1C" />

@@ -265,3 +265,17 @@ html {
 @keyframes cv-snow-fall {
   to { transform: translate3d(var(--cv-drift, 0), 105vh, 0); }
 }
+
+/* Santa hat on the logo (src/components/christmas/ChristmasHat.jsx) */
+.cv-santa-hat {
+  transform: rotate(-18deg);
+  transform-origin: 20% 85%;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cv-santa-hat { animation: cv-hat-sway 3.5s ease-in-out infinite; }
+}
+@keyframes cv-hat-sway {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(-10deg); }
+}
