@@ -28,6 +28,7 @@ export default function CreatePromoCodePage() {
     expirationDate: '',
     isActive: true,
     isRouletteEligible: false,
+    excludedPackages: [],
   });
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
@@ -60,6 +61,15 @@ export default function CreatePromoCodePage() {
     setFormData(prev => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value,
+    }));
+  };
+
+  const toggleExcludedPackage = (id) => {
+    setFormData(prev => ({
+      ...prev,
+      excludedPackages: prev.excludedPackages.includes(id)
+        ? prev.excludedPackages.filter(p => p !== id)
+        : [...prev.excludedPackages, id],
     }));
   };
 
@@ -218,6 +228,28 @@ export default function CreatePromoCodePage() {
                       </select>
                     </div>
                   )}
+
+                  <div className="space-y-2 md:col-span-2">
+                    <label className="text-sm font-bold text-slate-700 uppercase tracking-wide">{t('excludedPackages')}</label>
+                    <p className="text-xs text-slate-500">{t('excludedPackagesHelp')}</p>
+                    {packages.length === 0 ? (
+                      <p className="text-sm text-slate-400">{t('noPackages')}</p>
+                    ) : (
+                      <div className="flex flex-wrap gap-2">
+                        {packages.map((pkg) => (
+                          <label key={pkg._id} className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={formData.excludedPackages.includes(pkg._id)}
+                              onChange={() => toggleExcludedPackage(pkg._id)}
+                              className="w-4 h-4"
+                            />
+                            {pkg.name}
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </div>
 
                   <div className="space-y-2">
                     <label className="text-sm font-bold text-slate-700 uppercase tracking-wide">{t('minPurchase')}</label>

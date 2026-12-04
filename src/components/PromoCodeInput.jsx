@@ -25,6 +25,10 @@ export default function PromoCodeInput({ cartTotal, cartItems = [], onPromoAppli
       return t('errors.offerUnavailable');
     }
 
+    if (normalized.includes('does not apply to the items in your cart')) {
+      return "Ce code promo ne s'applique pas aux articles de votre panier";
+    }
+
     return raw;
   };
 
