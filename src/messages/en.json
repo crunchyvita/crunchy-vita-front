@@ -1770,6 +1770,7 @@
   },
   "Christmas": {
     "banner": "Give the Discovery Pack this Christmas: free delivery",
-    "deadline": "Order by {date} for delivery before Christmas"
+    "deadline": "Order by {date} for delivery before Christmas",
+    "giftIdea": "Gift idea"
   }
 }

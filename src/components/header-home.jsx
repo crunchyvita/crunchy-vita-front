@@ -8,6 +8,7 @@ import { Menu, X, ShoppingCart, ChevronDown, Globe, User, LogOut, LayoutDashboar
 import { useTranslations, useLocale } from 'next-intl';
 import { useCart } from '@/hooks/useCart';
 import { useAuth } from '@/context/AuthContext';
+import ChristmasHat from '@/components/christmas/ChristmasHat';
 import '../app/fonts.css';
 
 export default function HeaderHome() {
@@ -69,6 +70,7 @@ export default function HeaderHome() {
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <Link href="/" className="flex items-center gap-3">
+            <ChristmasHat>
             <Image
               src="/assets/images/logo.png"
               alt="Crunchy Vita Logo"
@@ -77,6 +79,7 @@ export default function HeaderHome() {
               className="h-24 w-auto"
               priority
             />
+            </ChristmasHat>
           </Link>
 
           {/* Desktop Navigation */}

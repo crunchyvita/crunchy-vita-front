@@ -7,6 +7,8 @@ import { LogOut, ShoppingCart, Heart, User, Package, Menu, X, Globe, ChevronDown
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/hooks/useCart';
 import ChristmasBanner from '@/components/christmas/ChristmasBanner';
+import ChristmasHat from '@/components/christmas/ChristmasHat';
+import Snowfall from '@/components/christmas/Snowfall';
 import { useTranslations, useLocale } from 'next-intl';
 import '../app/fonts.css';
 
@@ -82,7 +84,9 @@ export default function Header() {
           onClick={() => router.push('/')}
           className="flex items-center gap-2 hover:opacity-80 transition-opacity shrink-0 min-w-0"
         >
-          <img src="/assets/images/logo.png" alt="Logo" className="h-11 w-auto sm:h-16 max-h-14 sm:max-h-none object-contain object-left" />
+          <ChristmasHat>
+            <img src="/assets/images/logo.png" alt="Logo" className="h-11 w-auto sm:h-16 max-h-14 sm:max-h-none object-contain object-left" />
+          </ChristmasHat>
         </button>
 
         {/* Desktop Navigation */}
@@ -251,6 +255,7 @@ export default function Header() {
       )}
     </nav>
     <ChristmasBanner />
+    {!pathname?.startsWith('/checkout') && <Snowfall />}
     </>
   );
 }

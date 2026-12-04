@@ -1794,6 +1794,7 @@
   },
   "Christmas": {
     "banner": "Offrez le Pack Découverte à Noël : livraison offerte",
-    "deadline": "Commandez avant le {date} pour une livraison avant Noël"
+    "deadline": "Commandez avant le {date} pour une livraison avant Noël",
+    "giftIdea": "Idée cadeau"
   }
 }
