@@ -5,6 +5,24 @@ const withNextIntl = createNextIntlPlugin('./src/i18n.js');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
+  poweredByHeader: false,
+
+  // Baseline security headers. No CSP on purpose: Stripe, the Meta Pixel and Cloudinary would
+  // each need allow-listing and a mistake there silently breaks checkout.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // Geolocation stays allowed for the "use my location" relay-point search at checkout.
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self), payment=(self)' },
+        ],
+      },
+    ];
+  },
 
   images: {
     remotePatterns: [
