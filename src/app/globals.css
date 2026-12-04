@@ -250,3 +250,18 @@ html {
     @apply bg-background text-foreground;
   }
 }
+
+/* Christmas snowfall (src/components/christmas/Snowfall.jsx) */
+.cv-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation-name: cv-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes cv-snow-fall {
+  to { transform: translate3d(var(--cv-drift, 0), 105vh, 0); }
+}

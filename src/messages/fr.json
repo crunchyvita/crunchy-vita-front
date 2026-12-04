@@ -122,6 +122,7 @@
   },
   "Home": {
     "discovery": {
+      "christmasKicker": "Le cadeau gourmand de Noël 🎁",
       "freeShippingIncluded": "Livraison offerte",
       "kicker": "Nouveau ? Commencez ici",
       "freeShipping": "Livraison offerte dès {amount} en point relais",
@@ -1788,5 +1789,9 @@
     "learnMore": "En savoir plus",
     "accept": "Accepter",
     "refuse": "Refuser"
+  },
+  "Christmas": {
+    "banner": "Offrez le Pack Découverte à Noël : livraison offerte",
+    "deadline": "Commandez avant le {date} pour une livraison avant Noël"
   }
 }

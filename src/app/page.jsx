@@ -12,6 +12,9 @@ import './fonts.css';
 import { useAuth } from '@/context/AuthContext';
 import { useTranslations } from 'next-intl';
 import { optimizedImageUrl } from '@/lib/imageUrl';
+import ChristmasBanner from '@/components/christmas/ChristmasBanner';
+import Snowfall from '@/components/christmas/Snowfall';
+import { isChristmasSeason } from '@/lib/christmas';
 import { formatEuros } from '@/lib/shippingThresholds';
 import {
   Leaf,
@@ -71,9 +74,26 @@ const homeTickerItems = (t) => [
 
 /** First-purchase offer shown right under the hero once a "Pack Découverte" exists in the admin. */
 function DiscoveryPackBanner({ pack, relayFreeShipping, t }) {
+  const christmas = isChristmasSeason();
   return (
     <section className="bg-[#FCE7F2] py-10 sm:py-14">
       <div className="container mx-auto px-6">
+        {christmas && (
+          <div aria-hidden="true" className="mx-auto mb-3 flex max-w-5xl justify-center gap-3 sm:gap-5">
+            {Array.from({ length: 14 }, (_, i) => (
+              <span
+                key={i}
+                className="h-3 w-3 rounded-full motion-safe:animate-pulse"
+                style={{
+                  backgroundColor: ['#E10C69', '#B3C800', '#F5B700', '#3BA7E8'][i % 4],
+                  boxShadow: '0 0 8px currentColor',
+                  color: ['#E10C69', '#B3C800', '#F5B700', '#3BA7E8'][i % 4],
+                  animationDelay: `${(i % 4) * 0.4}s`,
+                }}
+              />
+            ))}
+          </div>
+        )}
         <div className="mx-auto max-w-5xl bg-white rounded-[2rem] shadow-lg overflow-hidden grid md:grid-cols-2">
           <div className="relative aspect-square bg-[#F2F8EE]">
             {pack.image ? (
@@ -87,7 +107,7 @@ function DiscoveryPackBanner({ pack, relayFreeShipping, t }) {
           </div>
           <div className="p-8 sm:p-10 flex flex-col justify-center">
             <p className="text-xs font-black uppercase tracking-[0.2em] text-[#E10C69] mb-3">
-              {t('discovery.kicker')}
+              {christmas ? t('discovery.christmasKicker') : t('discovery.kicker')}
             </p>
             <h2 className="text-3xl sm:text-4xl font-black text-[#556822] uppercase tracking-tighter mb-4" style={{ fontFamily: 'Agrandir, sans-serif' }}>
               {pack.name}
@@ -214,6 +234,8 @@ export default function Home({ discoveryPack = null, relayFreeShipping = 25 }) {
   return (
     <div className="min-h-screen bg-[#F5F3ED] selection:bg-[#E10C69] selection:text-white overflow-x-hidden pt-20">
       <HeaderHome />
+      <ChristmasBanner />
+      <Snowfall />
 
       {/* Hero Section */}
       <main>

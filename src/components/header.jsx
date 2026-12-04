@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { LogOut, ShoppingCart, Heart, User, Package, Menu, X, Globe, ChevronDown, LayoutDashboard } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/hooks/useCart';
+import ChristmasBanner from '@/components/christmas/ChristmasBanner';
 import { useTranslations, useLocale } from 'next-intl';
 import '../app/fonts.css';
 
@@ -72,6 +73,7 @@ export default function Header() {
   const getCurrentFlag = () => locale === 'fr' ? '/assets/images/fr.png' : '/assets/images/en.png';
 
   return (
+    <>
     <nav className="bg-white/80 backdrop-blur-md border-b sticky top-0 z-30">
       <div className="max-w-7xl mx-auto px-2 sm:px-4 min-h-14 sm:min-h-16 flex items-center justify-between gap-2">
         
@@ -248,5 +250,7 @@ export default function Header() {
         </div>
       )}
     </nav>
+    <ChristmasBanner />
+    </>
   );
 }

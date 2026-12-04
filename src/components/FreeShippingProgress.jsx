@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { christmasDeadlineLabel } from '@/lib/christmas';
 import { formatEuros, getFranceShippingThresholds } from '@/lib/shippingThresholds';
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
@@ -9,6 +10,11 @@ const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api')
 /** "X € more for free pickup-point delivery" bar, based on the admin's France thresholds. */
 export default function FreeShippingProgress({ subtotal, packOnly = false }) {
   const t = useTranslations('Cart.freeShipping');
+  const tc = useTranslations('Christmas');
+  const christmasDeadline = christmasDeadlineLabel(useLocale());
+  const deadlineNote = christmasDeadline ? (
+    <p className="mt-2 text-xs font-bold text-[#B3261E]">🎄 {tc('deadline', { date: christmasDeadline })}</p>
+  ) : null;
   const [thresholds, setThresholds] = useState(() => getFranceShippingThresholds(null));
 
   useEffect(() => {
@@ -21,7 +27,7 @@ export default function FreeShippingProgress({ subtotal, packOnly = false }) {
   const amount = Number(subtotal) || 0;
   if (packOnly) {
     return (
-      <div className="rounded-lg bg-[#F2F8EE] p-3 text-sm font-bold text-[#556822]">{t('packOnly')}</div>
+      <div className="rounded-lg bg-[#F2F8EE] p-3 text-sm font-bold text-[#556822]">{t('packOnly')}{deadlineNote}</div>
     );
   }
   const { relayFree, homeFree } = thresholds;
@@ -40,6 +46,7 @@ export default function FreeShippingProgress({ subtotal, packOnly = false }) {
       <div className="h-2 rounded-full bg-white overflow-hidden" aria-hidden="true">
         <div className="h-full rounded-full bg-[#556822] transition-all" style={{ width: `${progress}%` }} />
       </div>
+      {deadlineNote}
     </div>
   );
 }

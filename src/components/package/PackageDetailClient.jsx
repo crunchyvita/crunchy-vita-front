@@ -26,6 +26,7 @@ import { useCart } from "@/hooks/useCart";
 import { useLocale, useTranslations } from "next-intl";
 import { getTranslatedPackage, getTranslatedProduct } from "@/lib/productTranslations";
 import { useBreadcrumbOverride } from "@/context/BreadcrumbContext";
+import { christmasDeadlineLabel } from "@/lib/christmas";
 
 // --- BRAND COLOR PALETTE ---
 const COLORS = {
@@ -113,6 +114,8 @@ const isProductOutOfStock = (product) => getAvailableStock(product) <= 0;
 // the effect below still refetches and restores the visitor's saved selection.
 export default function PackageDetailClient({ initialPackage = null, initialProducts = [] }) {
   const isFixedInitial = initialPackage?.packageType === "FIXED";
+  const tc = useTranslations("Christmas");
+  const christmasDeadline = christmasDeadlineLabel(useLocale());
   const router = useRouter();
   const params = useParams();
   const packageId = params?.id;
@@ -535,6 +538,9 @@ export default function PackageDetailClient({ initialPackage = null, initialProd
             {packageData?.freeShipping && (
               <p className="mt-3 text-sm font-bold text-[#556822]">🚚 {t("freeShippingNote")}</p>
             )}
+            {christmasDeadline && (
+              <p className="mt-1 text-sm font-bold text-[#B3261E]">🎄 {tc("deadline", { date: christmasDeadline })}</p>
+            )}
           </div>
 
           <div className="grid lg:grid-cols-12 gap-8 min-w-0">
@@ -747,6 +753,9 @@ export default function PackageDetailClient({ initialPackage = null, initialProd
           </p>
           {packageData?.freeShipping && (
             <p className="mt-3 text-sm font-bold text-[#556822]">🚚 {t("freeShippingNote")}</p>
+          )}
+          {christmasDeadline && (
+            <p className="mt-1 text-sm font-bold text-[#B3261E]">🎄 {tc("deadline", { date: christmasDeadline })}</p>
           )}
         </div>
 

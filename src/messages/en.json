@@ -122,6 +122,7 @@
   },
   "Home": {
     "discovery": {
+      "christmasKicker": "The tasty Christmas gift 🎁",
       "freeShippingIncluded": "Free delivery",
       "kicker": "New here? Start with this",
       "freeShipping": "Free pickup-point delivery from {amount}",
@@ -1764,5 +1765,9 @@
     "learnMore": "Learn more",
     "accept": "Accept",
     "refuse": "Refuse"
+  },
+  "Christmas": {
+    "banner": "Give the Discovery Pack this Christmas: free delivery",
+    "deadline": "Order by {date} for delivery before Christmas"
   }
 }
