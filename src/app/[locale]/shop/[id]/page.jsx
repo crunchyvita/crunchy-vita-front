@@ -13,6 +13,7 @@ import {
   getDescriptionLines,
   getProductImages,
   productJsonLd,
+  getSearchTitle,
 } from '@/lib/productSeo';
 
 const RELATED_COUNT = 4;
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }) {
   return buildMetadata({
     locale,
     path: `/shop/${product._id}`,
-    title: t('title', { name }),
+    title: t('title', { name: getSearchTitle(product, locale) }),
     description: truncate(t('description', { name, details: details ? `${details}.` : '' })),
     images: image ? [{ url: image, alt: name }] : undefined,
     noIndex: product.status !== 'ACTIVE',

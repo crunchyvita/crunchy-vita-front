@@ -1,7 +1,7 @@
 import { SITE_URL, truncate } from '@/lib/seo';
 import { getActivePackages, getPublicProducts, getSettings } from '@/lib/serverApi';
 import { getFranceShippingThresholds } from '@/lib/shippingThresholds';
-import { getAvailableStock, getCurrentPrice, getDescriptionLines, getProductImages } from '@/lib/productSeo';
+import { getAvailableStock, getCurrentPrice, getDescriptionLines, getProductImages, getSearchTitle } from '@/lib/productSeo';
 import { isProPack } from '@/lib/proPacks';
 
 // Google Merchant Center product feed (RSS 2.0 + g: namespace), registered as a scheduled fetch
@@ -97,7 +97,7 @@ export async function GET() {
   const productItems = products.map((p) =>
     item({
       id: p._id,
-      title: p.name,
+      title: getSearchTitle(p, 'fr'),
       description:
         getDescriptionLines(p.description).join('. ') || `${p.name} – fruits lyophilisés ${BRAND}.`,
       link: `${SITE_URL}/fr/shop/${p._id}`,

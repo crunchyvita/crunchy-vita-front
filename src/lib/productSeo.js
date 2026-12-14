@@ -87,3 +87,23 @@ export function breadcrumbJsonLd(locale, items) {
     })),
   };
 }
+
+// Search-friendly product titles ("Fraises lyophilisées bio en tranches, sans sucre ajouté, 13 g").
+// The cut (slices, pieces, whole) is the one printed on each retail bag. Bulk formats and fruits
+// not listed here keep their admin name.
+const SEARCH_TITLES = [
+  { match: /fraise|strawberr/i, fr: 'Fraises lyophilisées bio en tranches', en: 'Organic freeze-dried strawberry slices' },
+  { match: /banane|banana/i, fr: 'Bananes lyophilisées bio en tranches', en: 'Organic freeze-dried banana slices' },
+  { match: /ananas|pineapple/i, fr: 'Ananas lyophilisé bio en morceaux', en: 'Organic freeze-dried pineapple pieces' },
+  { match: /mangue|mango/i, fr: 'Mangue lyophilisée bio en morceaux', en: 'Organic freeze-dried mango pieces' },
+  { match: /myrtille|blueberr|bilberr/i, fr: 'Myrtilles entières lyophilisées bio', en: 'Organic freeze-dried whole blueberries' },
+];
+
+export function getSearchTitle(product, locale = 'fr') {
+  const name = getTranslatedProduct(product, locale).name || product?.name || '';
+  const grams = String(product?.name || '').match(/\((\d+)\s?g\)/i)?.[1];
+  const entry = grams && SEARCH_TITLES.find((e) => e.match.test(product?.name || ''));
+  if (!entry) return name;
+  const label = locale === 'en' ? entry.en : entry.fr;
+  return locale === 'en' ? `${label}, no added sugar, ${grams} g` : `${label}, sans sucre ajouté, ${grams} g`;
+}
