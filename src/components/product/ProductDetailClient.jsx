@@ -25,6 +25,7 @@ import { hasNutritionData } from '@/lib/nutrition';
 import { useBreadcrumbOverride } from '@/context/BreadcrumbContext';
 import { optimizedImageUrl } from '@/lib/imageUrl';
 import { formatEuros } from '@/lib/shippingThresholds';
+import { getProductSummary } from '@/lib/productSeo';
 
 const normalizeDescriptionLines = (description) => {
   if (typeof description !== 'string') return [];
@@ -762,6 +763,9 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-[Agrandir] text-[#556822] mb-3 leading-tight">
                 {productName}
               </h1>
+              {getProductSummary(product, locale) && (
+                <p className="text-base text-gray-700 mb-3 font-[maison-neue-book]">{getProductSummary(product, locale)}</p>
+              )}
 
               {(() => {
                 const avgRating = getAverageRating();

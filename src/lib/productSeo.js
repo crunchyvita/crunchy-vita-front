@@ -47,7 +47,9 @@ export function productJsonLd(product, locale, { category } = {}) {
     '@type': 'Product',
     '@id': `${url}#product`,
     name,
-    description: getDescriptionLines(description).join(', ') || undefined,
+    description:
+      [getProductSummary(product, locale), getDescriptionLines(description).join(', ')].filter(Boolean).join(' ') ||
+      undefined,
     image: getProductImages(product),
     sku: product._id,
     brand: { '@type': 'Brand', name: SITE_NAME },
@@ -106,4 +108,18 @@ export function getSearchTitle(product, locale = 'fr') {
   if (!entry) return name;
   const label = locale === 'en' ? entry.en : entry.fr;
   return locale === 'en' ? `${label}, no added sugar, ${grams} g` : `${label}, sans sucre ajouté, ${grams} g`;
+}
+
+/**
+ * One plain, quotable sentence about a retail bag ("Fraises lyophilisées bio en tranches :
+ * 100 % fruit, sans sucre ajouté. Sachet de 13 g conditionné en France par un ESAT."), or null
+ * for products not covered by SEARCH_TITLES. Every claim is confirmed by the owner.
+ */
+export function getProductSummary(product, locale = 'fr') {
+  const grams = String(product?.name || '').match(/\((\d+)\s?g\)/i)?.[1];
+  const entry = grams && SEARCH_TITLES.find((e) => e.match.test(product?.name || ''));
+  if (!entry) return null;
+  return locale === 'en'
+    ? `${entry.en}: 100% fruit, no added sugar. ${grams} g bag packed in France by an ESAT (a sheltered-employment workshop).`
+    : `${entry.fr} : 100 % fruit, sans sucre ajouté. Sachet de ${grams} g conditionné en France par un ESAT.`;
 }
