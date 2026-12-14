@@ -785,10 +785,10 @@
     },
     "fees": {
       "title": "Frais et offre de livraison",
-      "p1": "La livraison offerte en France en point relais Chronopost des 40 EUR d'achats peut être proposée selon les conditions affichées sur www.crunchyvita.com au moment de la commande. Cette mention figure actuellement dans les CGV visibles sur le site.",
+      "p1": "En France, la livraison est offerte dès {relay} d'achats en point relais et dès {home} d'achats à domicile. En dessous de ces montants, les frais de livraison sont calculés et affichés dans le panier avant le paiement. Les coffrets signalés « Livraison offerte » sont expédiés gratuitement (point relais ou domicile) lorsque la commande ne contient que ces coffrets ; l'option express reste payante.",
       "p2": "Toute réclamation concernant la livraison doit être formulée dans un délai de 3 jours ouvrés suivant la réception des produits, par e-mail à :"
     },
-    "promo": "Livraison offerte en France en point relais des 40EUR d'achats !"
+    "promo": "Livraison offerte en France dès {relay} en point relais et dès {home} à domicile !"
   },
   "ReturnPolicy": {
     "title": "Politique de Retour",
