@@ -77,7 +77,7 @@ export default function PromoBadge() {
         <div className="flex items-center gap-4">
           <div className="flex-1">
             <h3 className="font-black text-sm uppercase  mb-1 font-[Agrandir]">
-              {t('title')}
+              {t('title', { relay: formatThreshold(relayThreshold) })}
             </h3>
             <p className="text-[11px] font-bold leading-tight opacity-90 uppercase tracking-wide ">
               {t('description', {

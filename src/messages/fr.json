@@ -47,8 +47,8 @@
     "detail": "Détails"
   },
   "PromoBadge": {
-    "title": "Livraison offerte !",
-    "description": "Dès {relay} d'achats en point relais et {home} à domicile",
+    "title": "Livraison offerte dès {relay}",
+    "description": "En point relais · dès {home} à domicile",
     "cta": "Profitez-en"
   },
   "HeaderHome": {
