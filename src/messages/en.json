@@ -1406,7 +1406,12 @@
       "subtotal": "Subtotal",
       "shipping": "Shipping",
       "total": "Total",
-      "empty": "Your cart is empty. No order to display."
+      "empty": "Your cart is empty. No order to display.",
+      "shippingFree": "Free",
+      "shippingFreeRelay": "Free to a pickup point",
+      "shippingFrom": "From {amount}",
+      "shippingNote": "Calculated at the next step based on the delivery method.",
+      "totalExclShipping": "Total excl. delivery"
     },
     "actions": {
       "remove": "Remove",

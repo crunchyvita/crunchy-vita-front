@@ -1430,7 +1430,12 @@
       "subtotal": "Sous-total",
       "shipping": "Livraison",
       "total": "Total",
-      "empty": "Votre panier est vide. Aucune commande à afficher."
+      "empty": "Votre panier est vide. Aucune commande à afficher.",
+      "shippingFree": "Offerte",
+      "shippingFreeRelay": "Offerte en point relais",
+      "shippingFrom": "Dès {amount}",
+      "shippingNote": "Calculée à l'étape suivante selon le mode de livraison choisi.",
+      "totalExclShipping": "Total hors livraison"
     },
     "actions": {
       "remove": "Retirer",

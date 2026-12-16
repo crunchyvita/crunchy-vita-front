@@ -10,6 +10,7 @@ import PromoBadge from '@/components/PromoBadge';
 import FreeShippingProgress from '@/components/FreeShippingProgress';
 import { fetchGuestCheckoutEnabled } from '@/hooks/useGuestCheckout';
 import { isFreeShippingPackageCart } from '@/lib/freeShippingPack';
+import { formatEuros, getFranceShippingThresholds } from '@/lib/shippingThresholds';
 import { Trash2, Plus, Minus, ShoppingBag, ArrowRight, AlertCircle, Gift } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -142,6 +143,14 @@ export default function CartPage() {
   const [freshStockData, setFreshStockData] = useState({});
 
   const API_URL = useMemo(() => process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api', []);
+  const [shippingThresholds, setShippingThresholds] = useState(() => getFranceShippingThresholds(null));
+
+  useEffect(() => {
+    fetch(`${API_URL}/settings`)
+      .then((res) => res.json())
+      .then((data) => data?.data && setShippingThresholds(getFranceShippingThresholds(data.data)))
+      .catch(() => {});
+  }, [API_URL]);
 
   // ✅ sync uiQty with cartItems (server/optimistic)
   useEffect(() => {
@@ -281,8 +290,16 @@ export default function CartPage() {
   }
 
   const isEmpty = cartItems.length === 0;
-  const displayedCartShipping = 0;
-  const displayedCartTotal = Number(subtotal || 0) + displayedCartShipping;
+  // Delivery is only priced at checkout (relay vs home, address). Show what the cart can honestly
+  // say: free for free-shipping packs, free relay above the threshold, otherwise the relay starting price.
+  const packOnlyCart = isFreeShippingPackageCart(cartItems);
+  const relayFreeReached = Number(subtotal || 0) >= shippingThresholds.relayFree;
+  const cartShippingLabel = packOnlyCart
+    ? t('summary.shippingFree')
+    : relayFreeReached
+      ? t('summary.shippingFreeRelay')
+      : t('summary.shippingFrom', { amount: formatEuros(shippingThresholds.relayFee) });
+  const displayedCartTotal = Number(subtotal || 0);
 
   const handleCheckoutClick = async () => {
     const checkoutPath = '/checkout';
@@ -537,18 +554,21 @@ export default function CartPage() {
               <h2 className="text-lg sm:text-xl font-black text-[#556822] mb-4 sm:mb-6 font-[agrandir]">{t('summary.title')}</h2>
               {!isEmpty && (
                 <div className="space-y-4">
-                  <FreeShippingProgress subtotal={subtotal} packOnly={isFreeShippingPackageCart(cartItems)} />
+                  <FreeShippingProgress subtotal={subtotal} packOnly={packOnlyCart} />
                   <div className="flex justify-between text-gray-600">
                     <span className="font-medium">{t('summary.subtotal')}</span>
                     <span className="font-bold text-gray-900">{Number(subtotal || 0).toFixed(2)} €</span>
                   </div>
                   <div className="flex justify-between text-gray-600">
                     <span className="font-medium">{t('summary.shipping')}</span>
-                    <span className="font-bold text-gray-900">{displayedCartShipping.toFixed(2)} €</span>
+                    <span className="font-bold text-gray-900 text-right">{cartShippingLabel}</span>
                   </div>
+                  {!packOnlyCart && (
+                    <p className="-mt-2 text-xs text-gray-500">{t('summary.shippingNote')}</p>
+                  )}
                   <hr className="border-gray-100" />
                   <div className="flex justify-between text-lg font-black text-[#556822] pb-4">
-                    <span>{t('summary.total')}</span>
+                    <span>{packOnlyCart ? t('summary.total') : t('summary.totalExclShipping')}</span>
                     <span className="text-[#E10C69]">{displayedCartTotal.toFixed(2)} €</span>
                   </div>
                   <button
