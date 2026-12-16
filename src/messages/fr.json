@@ -123,7 +123,7 @@
   "Home": {
     "discovery": {
       "christmasKicker": "Le cadeau gourmand de Noël 🎁",
-      "freeShippingIncluded": "Livraison offerte",
+      "freeShippingIncluded": "Livraison offerte en point relais",
       "kicker": "Nouveau ? Commencez ici",
       "freeShipping": "Livraison offerte dès {amount} en point relais",
       "cta": "Je découvre le pack"
@@ -531,7 +531,7 @@
     }
   },
   "PackageDetail": {
-    "freeShippingNote": "Livraison offerte pour ce coffret (point relais ou domicile)",
+    "freeShippingNote": "Livraison offerte en point relais pour ce coffret",
     "meta": {
       "title": "{name} – coffret de fruits lyophilisés",
       "description": "{name} : coffret de fruits lyophilisés Crunchy Vita. {details}"
@@ -785,7 +785,7 @@
     },
     "fees": {
       "title": "Frais et offre de livraison",
-      "p1": "En France, la livraison est offerte dès {relay} d'achats en point relais et dès {home} d'achats à domicile. En dessous de ces montants, les frais de livraison sont calculés et affichés dans le panier avant le paiement. Les coffrets signalés « Livraison offerte » sont expédiés gratuitement (point relais ou domicile) lorsque la commande ne contient que ces coffrets ; l'option express reste payante.",
+      "p1": "En France, la livraison est offerte dès {relay} d'achats en point relais et dès {home} d'achats à domicile. En dessous de ces montants, les frais de livraison sont calculés et affichés dans le panier avant le paiement. Les coffrets signalés « Livraison offerte » sont livrés gratuitement en point relais lorsque la commande ne contient que ces coffrets.",
       "p2": "Toute réclamation concernant la livraison doit être formulée dans un délai de 3 jours ouvrés suivant la réception des produits, par e-mail à :"
     },
     "promo": "Livraison offerte en France dès {relay} en point relais et dès {home} à domicile !"
@@ -1409,7 +1409,7 @@
   },
   "Cart": {
     "freeShipping": {
-      "packOnly": "🎉 Livraison offerte avec ce coffret (point relais ou domicile).",
+      "packOnly": "🎉 Livraison offerte en point relais avec ce coffret.",
       "remaining": "Plus que {amount} pour la livraison offerte en point relais 🚚",
       "reachedRelay": "🎉 Livraison offerte en point relais ! À domicile, elle l'est dès {home}.",
       "reachedHome": "🎉 Livraison offerte, en point relais comme à domicile !"
@@ -1798,7 +1798,7 @@
     "refuse": "Refuser"
   },
   "Christmas": {
-    "banner": "Offrez le Pack Découverte à Noël : livraison offerte",
+    "banner": "Offrez le Pack Découverte à Noël : livraison offerte en point relais",
     "deadline": "Commandez avant le {date} pour une livraison avant Noël",
     "giftIdea": "Idée cadeau"
   }

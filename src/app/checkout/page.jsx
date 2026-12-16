@@ -1692,7 +1692,8 @@ const CheckoutPage = () => {
     if (!isShippingReady) return 0;
 
     const subtotalValue = Number(subtotal || 0);
-    if (freeShippingPackCart && !(deliveryType === 'home' && expressDelivery && expressAvailable)) return 0;
+    // Free-shipping packs are free to a pickup point only (mirrors the backend rule).
+    if (freeShippingPackCart && deliveryType === 'relay') return 0;
     if (deliveryType === 'relay') {
       const relayFreeThreshold = Number(effectiveShippingRules?.relay?.freeShipping ?? 40);
       const relayBelowPrice = Number(effectiveShippingRules?.relay?.StandarShippingFee ?? 4.9);

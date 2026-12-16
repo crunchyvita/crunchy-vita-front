@@ -123,7 +123,7 @@
   "Home": {
     "discovery": {
       "christmasKicker": "The tasty Christmas gift 🎁",
-      "freeShippingIncluded": "Free delivery",
+      "freeShippingIncluded": "Free pickup-point delivery",
       "kicker": "New here? Start with this",
       "freeShipping": "Free pickup-point delivery from {amount}",
       "cta": "Discover the pack"
@@ -531,7 +531,7 @@
     }
   },
   "PackageDetail": {
-    "freeShippingNote": "Free delivery for this box (pickup point or home)",
+    "freeShippingNote": "Free pickup-point delivery for this box",
     "meta": {
       "title": "{name} – freeze-dried fruit box",
       "description": "{name}: a box of Crunchy Vita freeze-dried fruit. {details}"
@@ -785,7 +785,7 @@
     },
     "fees": {
       "title": "Shipping fees and delivery offer",
-      "p1": "In France, delivery is free from {relay} of purchases to a pickup point and from {home} for home delivery. Below these amounts, shipping costs are calculated and shown in the cart before payment. Packs marked \"Free delivery\" ship free (pickup point or home) when the order contains only those packs; express delivery remains paid.",
+      "p1": "In France, delivery is free from {relay} of purchases to a pickup point and from {home} for home delivery. Below these amounts, shipping costs are calculated and shown in the cart before payment. Packs marked \"Free delivery\" ship free to a pickup point when the order contains only those packs.",
       "p2": "Any complaint regarding delivery must be submitted within 3 working days after receipt of the products, by email to:"
     },
     "promo": "Free delivery in France from {relay} to a pickup point and from {home} to your home!"
@@ -1385,7 +1385,7 @@
   },
   "Cart": {
     "freeShipping": {
-      "packOnly": "🎉 Free delivery with this box (pickup point or home).",
+      "packOnly": "🎉 Free pickup-point delivery with this box.",
       "remaining": "Only {amount} more for free pickup-point delivery 🚚",
       "reachedRelay": "🎉 Free pickup-point delivery! Home delivery is free from {home}.",
       "reachedHome": "🎉 Free delivery, to a pickup point or to your home!"
@@ -1774,7 +1774,7 @@
     "refuse": "Refuse"
   },
   "Christmas": {
-    "banner": "Give the Discovery Pack this Christmas: free delivery",
+    "banner": "Give the Discovery Pack this Christmas: free pickup-point delivery",
     "deadline": "Order by {date} for delivery before Christmas",
     "giftIdea": "Gift idea"
   }

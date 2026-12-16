@@ -291,12 +291,11 @@ export default function CartPage() {
 
   const isEmpty = cartItems.length === 0;
   // Delivery is only priced at checkout (relay vs home, address). Show what the cart can honestly
-  // say: free for free-shipping packs, free relay above the threshold, otherwise the relay starting price.
+  // say: free relay for free-shipping packs or above the threshold, otherwise the relay starting price.
   const packOnlyCart = isFreeShippingPackageCart(cartItems);
   const relayFreeReached = Number(subtotal || 0) >= shippingThresholds.relayFree;
-  const cartShippingLabel = packOnlyCart
-    ? t('summary.shippingFree')
-    : relayFreeReached
+  const cartShippingLabel =
+    packOnlyCart || relayFreeReached
       ? t('summary.shippingFreeRelay')
       : t('summary.shippingFrom', { amount: formatEuros(shippingThresholds.relayFee) });
   const displayedCartTotal = Number(subtotal || 0);
@@ -563,12 +562,10 @@ export default function CartPage() {
                     <span className="font-medium">{t('summary.shipping')}</span>
                     <span className="font-bold text-gray-900 text-right">{cartShippingLabel}</span>
                   </div>
-                  {!packOnlyCart && (
-                    <p className="-mt-2 text-xs text-gray-500">{t('summary.shippingNote')}</p>
-                  )}
+                  <p className="-mt-2 text-xs text-gray-500">{t('summary.shippingNote')}</p>
                   <hr className="border-gray-100" />
                   <div className="flex justify-between text-lg font-black text-[#556822] pb-4">
-                    <span>{packOnlyCart ? t('summary.total') : t('summary.totalExclShipping')}</span>
+                    <span>{t('summary.totalExclShipping')}</span>
                     <span className="text-[#E10C69]">{displayedCartTotal.toFixed(2)} €</span>
                   </div>
                   <button
