@@ -25,7 +25,7 @@ import { hasNutritionData } from '@/lib/nutrition';
 import { useBreadcrumbOverride } from '@/context/BreadcrumbContext';
 import { optimizedImageUrl } from '@/lib/imageUrl';
 import { formatEuros } from '@/lib/shippingThresholds';
-import { getCurrentPrice, getProductSummary } from '@/lib/productSeo';
+import { getProductSummary } from '@/lib/productSeo';
 import { formatWeight, getWeightGrams } from '@/lib/productVariants';
 
 const normalizeDescriptionLines = (description) => {
@@ -836,7 +836,7 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
                 >
                   {variants.map((v) => (
                     <option key={v.id} value={v.id}>
-                      {formatWeight(getWeightGrams(v))} – {getCurrentPrice(v).toFixed(2)} €
+                      {formatWeight(getWeightGrams(v))}
                     </option>
                   ))}
                 </select>
