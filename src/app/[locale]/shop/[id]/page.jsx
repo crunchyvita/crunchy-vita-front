@@ -7,6 +7,7 @@ import { buildMetadata, truncate } from '@/lib/seo';
 import { getProduct, getPublicProducts, getSettings } from '@/lib/serverApi';
 import { getFranceShippingThresholds } from '@/lib/shippingThresholds';
 import { isProPack } from '@/lib/proPacks';
+import { getVariants } from '@/lib/productVariants';
 import { getTranslatedProduct } from '@/lib/productTranslations';
 import {
   breadcrumbJsonLd,
@@ -56,8 +57,10 @@ export default async function ProductPage({ params }) {
 
   const { name } = getTranslatedProduct(product, locale);
   // Suggest products of the same kind: retail bags with retail bags, bulk formats with bulk formats.
+  const variants = getVariants(product, allProducts);
+  const variantIds = new Set(variants.map((v) => String(v._id)));
   const related = allProducts
-    .filter((p) => p._id !== product._id && isProPack(p) === isProPack(product))
+    .filter((p) => p._id !== product._id && !variantIds.has(String(p._id)) && isProPack(p) === isProPack(product))
     .slice(0, RELATED_COUNT);
 
   return (
@@ -74,6 +77,7 @@ export default async function ProductPage({ params }) {
         key={product._id}
         initialProduct={product}
         relayFreeShipping={getFranceShippingThresholds(settings).relayFree}
+        variants={variants.map((v) => ({ id: String(v._id), name: v.name, pricingHistory: v.pricingHistory }))}
         relatedSlot={<RelatedProducts products={related} locale={locale} />}
       />
     </>

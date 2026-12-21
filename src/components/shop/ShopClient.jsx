@@ -20,6 +20,7 @@ import { getPreviousPrice } from '@/lib/productPricing';
 import { optimizedImageUrl } from '@/lib/imageUrl';
 import { isProPack } from '@/lib/proPacks';
 import GiftBadge from '@/components/christmas/GiftBadge';
+import { formatWeight, getWeightGrams, groupVariants } from '@/lib/productVariants';
 
 const TABS = ['products', 'packages', 'pros'];
 
@@ -237,11 +238,15 @@ function PremiumPackageCard({
   );
 }
 
-function ProductCard({ product, onOpenDetail, onToggleFavorite, isFavorite, favoritesLoading }) {
+function ProductCard({ product, variants = [], onOpenDetail, onToggleFavorite, isFavorite, favoritesLoading }) {
   const t = useTranslations('Shop');
   const locale = useLocale();
-  const productName = getTranslatedProduct(product, locale).name;
-  const price = getProductPrice(product);
+  const hasVariants = variants.length > 1;
+  // One card per fruit for bulk formats: drop the weight from the name, show the cheapest price.
+  const productName = hasVariants
+    ? getTranslatedProduct(product, locale).name.replace(/\s*[–-]\s*\d+(?:[.,]\d+)?\s?(kg|g)\s*$/i, '')
+    : getTranslatedProduct(product, locale).name;
+  const price = hasVariants ? Math.min(...variants.map(getProductPrice)) : getProductPrice(product);
   const stock = getAvailableStock(product.stock);
   const imageUrl = getProductImageUrl(product);
   const productHref = `/shop/${product.id || product._id}`;
@@ -320,14 +325,21 @@ function ProductCard({ product, onOpenDetail, onToggleFavorite, isFavorite, favo
           </h3>
           <div className="flex items-center justify-between">
             <div className="flex items-baseline gap-2">
-              <p className="font-black text-[#E10C69] text-xl">{price.toFixed(2)} €</p>
-              {getPreviousPrice(product) && (
+              <p className="font-black text-[#E10C69] text-xl">
+                {hasVariants ? t('products.fromPrice', { price: `${price.toFixed(2)} €` }) : `${price.toFixed(2)} €`}
+              </p>
+              {!hasVariants && getPreviousPrice(product) && (
                 <span className="text-sm text-gray-400 line-through">
                   {getPreviousPrice(product).toFixed(2)} €
                 </span>
               )}
             </div>
           </div>
+          {hasVariants && (
+            <p className="mt-1 text-sm font-bold text-gray-500">
+              {t('products.formats', { list: variants.map((v) => formatWeight(getWeightGrams(v))).join(' · ') })}
+            </p>
+          )}
         </div>
 
         <Link
@@ -749,10 +761,11 @@ function ClientShop({ initialProducts, initialPackages, proFormats = '' }) {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {activeTab !== 'packages' ? (
-              (activeTab === 'pros' ? proProducts : retailProducts).map((p) => (
+              (activeTab === 'pros' ? groupVariants(proProducts) : retailProducts.map((p) => ({ main: p, variants: [] }))).map(({ main: p, variants }) => (
                 <ProductCard
                   key={p._id}
                   product={p}
+                  variants={variants}
                   onOpenDetail={(prod) => {
                     setSelectedProduct(prod);
                     setIsDetailModalOpen(true);

@@ -412,7 +412,9 @@
       "discover": "Discover the pack"
     },
     "products": {
-      "viewProduct": "View product"
+      "viewProduct": "View product",
+      "fromPrice": "From {price}",
+      "formats": "Formats: {list}"
     }
   },
   "ProductModal": {
@@ -458,6 +460,7 @@
       "allProducts": "All products"
     },
     "descriptionFallback": "No description available.",
+    "format": "Size",
     "quantity": {
       "label": "Quantity",
       "maxReached": "Maximum quantity reached for this product"

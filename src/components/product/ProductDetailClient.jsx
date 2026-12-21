@@ -25,7 +25,8 @@ import { hasNutritionData } from '@/lib/nutrition';
 import { useBreadcrumbOverride } from '@/context/BreadcrumbContext';
 import { optimizedImageUrl } from '@/lib/imageUrl';
 import { formatEuros } from '@/lib/shippingThresholds';
-import { getProductSummary } from '@/lib/productSeo';
+import { getCurrentPrice, getProductSummary } from '@/lib/productSeo';
+import { formatWeight, getWeightGrams } from '@/lib/productVariants';
 
 const normalizeDescriptionLines = (description) => {
   if (typeof description !== 'string') return [];
@@ -38,7 +39,7 @@ const normalizeDescriptionLines = (description) => {
 
 // `initialProduct` comes from the server page so name, price and H1 are in the HTML.
 // The client still refetches with the user's token to show their own pending reviews.
-export default function ProductDetailClient({ initialProduct = null, relatedSlot = null, relayFreeShipping = 25 }) {
+export default function ProductDetailClient({ initialProduct = null, relatedSlot = null, relayFreeShipping = 25, variants = [] }) {
   const params = useParams();
   const router = useRouter();
   const { user } = useAuth();
@@ -764,7 +765,7 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
                 {productName}
               </h1>
               {getProductSummary(product, locale) && (
-                <p className="text-base text-gray-700 mb-3 font-[maison-neue-book]">{getProductSummary(product, locale)}</p>
+                <p className="text-base text-gray-700 mb-3 font-['Maison_Neue_Book',sans-serif]">{getProductSummary(product, locale)}</p>
               )}
 
               {(() => {
@@ -812,7 +813,7 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
             </div>
 
             <div>
-              <div className="space-y-2 text-gray-600 leading-relaxed font-[maison-neue-book]">
+              <div className="space-y-2 text-gray-600 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
                 {descriptionLines.map((line, index) => (
                   <p key={`${line}-${index}`} className="m-0">
                     {line}
@@ -820,6 +821,27 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
                 ))}
               </div>
             </div>
+
+            {variants.length > 1 && (
+              <div>
+                <label htmlFor="product-format" className="block text-sm font-maison-neue-bold text-gray-900 mb-3">
+                  {t('format')}
+                </label>
+                {/* Each format is its own product (price, stock, photo): switching loads its page. */}
+                <select
+                  id="product-format"
+                  value={String(product._id)}
+                  onChange={(e) => router.push(`/shop/${e.target.value}`)}
+                  className="w-full sm:w-80 border-2 border-gray-300 rounded-lg px-4 py-3 bg-white text-base font-maison-neue-bold text-gray-900 focus:border-[#556822] outline-none"
+                >
+                  {variants.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {formatWeight(getWeightGrams(v))} – {getCurrentPrice(v).toFixed(2)} €
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <div>
               <h3 className="text-sm font-maison-neue-bold text-gray-900 mb-3">{t('quantity.label')}</h3>
@@ -857,7 +879,7 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
                 </div>
 
                 <div className="text-sm sm:text-lg whitespace-nowrap">
-                  <span className="text-gray-600 font-[maison-neue-book]">{t('total.label')} </span>
+                  <span className="text-gray-600 font-['Maison_Neue_Book',sans-serif]">{t('total.label')} </span>
                   <span className="font-[agrandir] font-bold text-[#E10c69] text-lg sm:text-2xl">
                     {totalPrice.toFixed(2)} €
                   </span>
@@ -914,7 +936,7 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
             </div>
 
             {/* Reassurance at the moment of purchase. "Bio" only for products named as organic. */}
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700 font-[maison-neue-book]">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700 font-['Maison_Neue_Book',sans-serif]">
               {isOrganic && <li>🌱 {t('trust.organic')}</li>}
               <li>🇫🇷 {t('trust.packedInFrance')}</li>
               <li>🚚 {t('trust.freeShipping', { amount: formatEuros(relayFreeShipping) })}</li>
@@ -1212,7 +1234,7 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
                                 )}
                               </div>
 
-                              <p className="text-sm sm:text-base text-slate-700 mb-3 leading-relaxed font-[maison-neue-book]">
+                              <p className="text-sm sm:text-base text-slate-700 mb-3 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
                                 {review.content}
                               </p>
 

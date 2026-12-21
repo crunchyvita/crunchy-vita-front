@@ -412,7 +412,9 @@
       "discover": "Découvrir le pack"
     },
     "products": {
-      "viewProduct": "Voir le produit"
+      "viewProduct": "Voir le produit",
+      "fromPrice": "À partir de {price}",
+      "formats": "Formats : {list}"
     }
   },
   "ProductModal": {
@@ -458,6 +460,7 @@
       "allProducts": "Tous les produits"
     },
     "descriptionFallback": "Aucune description disponible.",
+    "format": "Format",
     "quantity": {
       "label": "Quantité",
       "maxReached": "Quantité maximale atteinte pour ce produit"
