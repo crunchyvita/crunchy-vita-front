@@ -805,7 +805,7 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
                   {productPrice.toFixed(2)} €
                 </span>
                 {getPreviousPrice(product) && (
-                  <span className="text-sm text-gray-400 line-through">
+                  <span className="text-2xl sm:text-3xl font-bold text-gray-500 line-through decoration-[3px] decoration-[#E10c69]">
                     {getPreviousPrice(product).toFixed(2)} €
                   </span>
                 )}
