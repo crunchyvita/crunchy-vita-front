@@ -19,13 +19,13 @@ export default function AboutUs() {
         {/* La lyophilisation */}
         <section id="lyophilisation" className="mb-12 scroll-mt-28">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('lyo.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('lyo.p1')}
           </p>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('lyo.p2')}
           </p>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('lyo.p3')}
           </p>
         </section>
@@ -33,10 +33,10 @@ export default function AboutUs() {
         {/* Notre mission */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('mission.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('mission.p1')}
           </p>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('mission.p2')}
           </p>
         </section>
@@ -44,10 +44,10 @@ export default function AboutUs() {
         {/* Collaboration & Sponsoring */}
         <section id="collaboration-sponsoring" className="mb-12 scroll-mt-28">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('collab.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('collab.p1')}
           </p>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('collab.p2')}{' '}
             <a href="mailto:contact@crunchyvita.com" className="text-green-600 hover:text-green-700 font-semibold">
               contact@crunchyvita.com

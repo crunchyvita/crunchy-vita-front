@@ -19,13 +19,13 @@ export default function PolitiqueRetour() {
         {/* Retour */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('returnSection.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('returnSection.p1')}
           </p>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('returnSection.p2')}
           </p>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('returnSection.p3')}
           </p>
         </section>
@@ -33,21 +33,21 @@ export default function PolitiqueRetour() {
         {/* Procédure de retour */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('procedure.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('procedure.intro')}
           </p>
           
           <div className="space-y-6 mb-8">
             <div>
               <h3 className="font-bold text-slate-900 mb-2 font-[agrandir]">{t('procedure.steps.step1.title')}</h3>
-              <p className="text-slate-700 leading-relaxed ml-4 font-[maison-neue-book]">
+              <p className="text-slate-700 leading-relaxed ml-4 font-['Maison_Neue_Book',sans-serif]">
                 {t('procedure.steps.step1.body')}
               </p>
             </div>
             
             <div>
               <h3 className="font-bold text-slate-900 mb-2 font-[agrandir]">{t('procedure.steps.step2.title')}</h3>
-              <p className="text-slate-700 leading-relaxed ml-4 font-[maison-neue-book]">
+              <p className="text-slate-700 leading-relaxed ml-4 font-['Maison_Neue_Book',sans-serif]">
                 {t('procedure.steps.step2.body')}
               </p>
             </div>
@@ -57,13 +57,13 @@ export default function PolitiqueRetour() {
               <p className="text-slate-700 leading-relaxed ml-4 font-semibold">
                 {t('procedure.steps.step3.address')}
               </p>
-              <p className="text-slate-700 leading-relaxed ml-4 mt-2 font-[maison-neue-book]">
+              <p className="text-slate-700 leading-relaxed ml-4 mt-2 font-['Maison_Neue_Book',sans-serif]">
                 {t('procedure.steps.step3.note')}
               </p>
             </div>
           </div>
 
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('procedure.outro')}
           </p>
         </section>
@@ -71,10 +71,10 @@ export default function PolitiqueRetour() {
         {/* Remboursement */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('refund.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('refund.p1')}
           </p>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('refund.p2')}
           </p>
         </section>

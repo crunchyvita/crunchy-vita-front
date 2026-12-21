@@ -22,16 +22,16 @@ export default function PolitiqueLivraison({ thresholds = getFranceShippingThres
         {/* Préparation et expédition */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('preparation.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('preparation.p1')}
           </p>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('preparation.p2')}
           </p>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('preparation.p3')}
           </p>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('preparation.p4')}
           </p>
         </section>
@@ -39,13 +39,13 @@ export default function PolitiqueLivraison({ thresholds = getFranceShippingThres
         {/* En cas d'absence */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('absence.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('absence.p1')}
           </p>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('absence.p2')}
           </p>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('absence.p3')}
           </p>
         </section>
@@ -53,13 +53,13 @@ export default function PolitiqueLivraison({ thresholds = getFranceShippingThres
         {/* Absence d'informations ou coordonnées incomplètes */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('missingInfo.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('missingInfo.p1')}
           </p>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('missingInfo.p2')}
           </p>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('missingInfo.p3')}
           </p>
         </section>
@@ -67,16 +67,16 @@ export default function PolitiqueLivraison({ thresholds = getFranceShippingThres
         {/* Problèmes de livraison */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('issues.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('issues.p1')}
           </p>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('issues.p2')}
           </p>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('issues.p3')}
           </p>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('issues.p4')}{' '}
             <a href="mailto:contact@crunchyvita.com" className="text-green-600 hover:text-green-700 font-semibold">
               contact@crunchyvita.com
@@ -87,10 +87,10 @@ export default function PolitiqueLivraison({ thresholds = getFranceShippingThres
         {/* Frais et offre de livraison */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4 font-[agrandir]">{t('fees.title')}</h2>
-          <p className="text-slate-700 leading-relaxed mb-4 font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed mb-4 font-['Maison_Neue_Book',sans-serif]">
             {t('fees.p1', amounts)}
           </p>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">
             {t('fees.p2')}{' '}
             <a href="mailto:contact@crunchyvita.com" className="text-green-600 hover:text-green-700 font-semibold">
               contact@crunchyvita.com

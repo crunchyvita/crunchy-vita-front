@@ -10,7 +10,7 @@ export default function CGU() {
 
   const renderParagraphs = (text) =>
     text.split('\n\n').map((paragraph, index) => (
-      <p key={index} className="text-slate-700 leading-8 text-justify mb-3 font-[maison-neue-book]">
+      <p key={index} className="text-slate-700 leading-8 text-justify mb-3 font-['Maison_Neue_Book',sans-serif]">
         {paragraph}
       </p>
     ));
@@ -44,18 +44,18 @@ export default function CGU() {
 
         <section className="mb-10">
           <h2 className="text-2xl font-bold text-slate-900 mb-3 font-[agrandir]">{t('article4.title')}</h2>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">{t('article4.body')}</p>
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">{t('article4.body')}</p>
         </section>
 
         <section className="mb-10">
           <h2 className="text-2xl font-bold text-slate-900 mb-3 font-[agrandir]">{t('article5.title')}</h2>
 
           <h3 className="text-lg font-semibold text-slate-900 mb-2 font-[agrandir]">{t('article5.subtitle1')}</h3>
-          <p className="text-slate-700 leading-8 mb-2 font-[maison-neue-book]">{t('article5.intro')}</p>
+          <p className="text-slate-700 leading-8 mb-2 font-['Maison_Neue_Book',sans-serif]">{t('article5.intro')}</p>
 
           <ol className="list-decimal pl-6 space-y-2 mb-4">
             {t.raw('article5.list').map((item, index) => (
-              <li key={index} className="text-slate-700 leading-7 text-justify font-[maison-neue-book]">
+              <li key={index} className="text-slate-700 leading-7 text-justify font-['Maison_Neue_Book',sans-serif]">
                 {item}
               </li>
             ))}
@@ -89,7 +89,7 @@ export default function CGU() {
 
         <section className="mb-10">
           <h2 className="text-2xl font-bold text-slate-900 mb-3 font-[agrandir]">{t('article10.title')}</h2>
-          <p className="text-slate-700 leading-relaxed font-[maison-neue-book]">{t('article10.body')}</p>
+          <p className="text-slate-700 leading-relaxed font-['Maison_Neue_Book',sans-serif]">{t('article10.body')}</p>
         </section>
 
         <section className="mb-10">
