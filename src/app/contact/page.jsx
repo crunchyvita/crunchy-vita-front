@@ -10,25 +10,30 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+const EMPTY_FORM = { name: '', email: '', message: '', subject: '', companyName: '', activity: '', siren: '', products: '', quantity: '', frequency: '' };
+const ACTIVITIES = ['grocery', 'horeca', 'bakery', 'gym', 'reseller', 'other'];
+const FREQUENCIES = ['once', 'monthly', 'quarterly', 'unknown'];
+
 export default function ContactPage() {
   const t = useTranslations('Contact');
   const [contactType, setContactType] = useState('particulier');
-  const [formData, setFormData] = useState({ 
-    name: '', 
-    email: '', 
-    message: '', 
-    subject: '', 
-    companyName: ''
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
 
   // /contact?type=pro (quote button of the Packs Pros shop tab): business form, quote subject.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('type') !== 'pro') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('type') !== 'pro') return;
     setContactType('professionnel');
-    setFormData((prev) => (prev.subject ? prev : { ...prev, subject: t('quoteSubject') }));
+    // ?product=… comes from the "Request a quote" button of a bulk product page.
+    const product = (params.get('product') || '').slice(0, 200);
+    setFormData((prev) => ({
+      ...prev,
+      subject: prev.subject || t('quoteSubject'),
+      products: prev.products || product,
+    }));
   }, [t]);
 
   const handleChange = (e) => {
@@ -43,9 +48,30 @@ export default function ContactPage() {
     setSuccess(false);
 
     try {
+      const isPro = contactType === 'professionnel';
+      // Quote details are folded into the message so they reach the admin inbox and email as-is.
+      const details = isPro
+        ? [
+            formData.products && `${t('pro.summary.products')} : ${formData.products}`,
+            formData.quantity && `${t('pro.summary.quantity')} : ${formData.quantity}`,
+            formData.frequency && `${t('pro.summary.frequency')} : ${t(`pro.frequency.options.${formData.frequency}`)}`,
+          ].filter(Boolean)
+        : [];
+      const message = [details.join('\n'), formData.message.trim()].filter(Boolean).join('\n\n');
+      if (!message) {
+        setError(t('pro.errors.details'));
+        return;
+      }
       const submitData = {
-        ...formData,
-        contactType,
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message,
+        companyName: isPro ? formData.companyName : '',
+        activity: isPro && formData.activity ? t(`pro.activity.options.${formData.activity}`) : '',
+        siren: isPro ? formData.siren.trim() : '',
+        // "devis" is the backend type that keeps activity/SIRET and shows them in the admin inbox.
+        contactType: isPro ? 'devis' : contactType,
       };
       
       const response = await fetch('/api/contact', {
@@ -58,7 +84,7 @@ export default function ContactPage() {
 
       if (response.ok) {
         setSuccess(true);
-        setFormData({ name: '', email: '', message: '', subject: '', companyName: '' });
+        setFormData(EMPTY_FORM);
         setTimeout(() => setSuccess(false), 3000);
       } else {
         setError(data.error || t('errors.generic'));
@@ -158,6 +184,45 @@ export default function ContactPage() {
                 )}
               </div>
               
+              {contactType === 'professionnel' && (
+                <>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="activity" className="block mb-3 text-sm font-medium text-gray-700 font-[Maison_Neue]">{t('pro.activity.label')}</label>
+                      <select id="activity" name="activity" value={formData.activity} onChange={handleChange} className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 placeholder-gray-400 focus:border-[#556822] focus:outline-none focus:ring-2 focus:ring-[#556822]/20 transition-all font-[Maison_Neue]" required>
+                        <option value="">{t('pro.choose')}</option>
+                        {ACTIVITIES.map((a) => (
+                          <option key={a} value={a}>{t(`pro.activity.options.${a}`)}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="siren" className="block mb-3 text-sm font-medium text-gray-700 font-[Maison_Neue]">{t('pro.siret.label')}</label>
+                      <input id="siren" type="text" name="siren" value={formData.siren} onChange={handleChange} className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 placeholder-gray-400 focus:border-[#556822] focus:outline-none focus:ring-2 focus:ring-[#556822]/20 transition-all font-[Maison_Neue]" placeholder={t('pro.siret.placeholder')} maxLength={20} />
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="products" className="block mb-3 text-sm font-medium text-gray-700 font-[Maison_Neue]">{t('pro.products.label')}</label>
+                    <input id="products" type="text" name="products" value={formData.products} onChange={handleChange} className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 placeholder-gray-400 focus:border-[#556822] focus:outline-none focus:ring-2 focus:ring-[#556822]/20 transition-all font-[Maison_Neue]" placeholder={t('pro.products.placeholder')} maxLength={300} required />
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="quantity" className="block mb-3 text-sm font-medium text-gray-700 font-[Maison_Neue]">{t('pro.quantity.label')}</label>
+                      <input id="quantity" type="text" name="quantity" value={formData.quantity} onChange={handleChange} className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 placeholder-gray-400 focus:border-[#556822] focus:outline-none focus:ring-2 focus:ring-[#556822]/20 transition-all font-[Maison_Neue]" placeholder={t('pro.quantity.placeholder')} maxLength={120} required />
+                    </div>
+                    <div>
+                      <label htmlFor="frequency" className="block mb-3 text-sm font-medium text-gray-700 font-[Maison_Neue]">{t('pro.frequency.label')}</label>
+                      <select id="frequency" name="frequency" value={formData.frequency} onChange={handleChange} className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 placeholder-gray-400 focus:border-[#556822] focus:outline-none focus:ring-2 focus:ring-[#556822]/20 transition-all font-[Maison_Neue]" required>
+                        <option value="">{t('pro.choose')}</option>
+                        {FREQUENCIES.map((f) => (
+                          <option key={f} value={f}>{t(`pro.frequency.options.${f}`)}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </>
+              )}
+
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <MessageSquare className="h-4 w-4 text-[#469165]" strokeWidth={2} />
@@ -193,7 +258,9 @@ export default function ContactPage() {
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <MessageSquare className="h-4 w-4 text-[#469165]" strokeWidth={2} />
-                  <label className="text-sm font-medium text-gray-700">{t('fields.message.label')}</label>
+                  <label className="text-sm font-medium text-gray-700">
+                    {contactType === 'professionnel' ? t('pro.messageLabel') : t('fields.message.label')}
+                  </label>
                 </div>
                 <textarea
                   rows={5}
@@ -201,8 +268,8 @@ export default function ContactPage() {
                   value={formData.message}
                   onChange={handleChange}
                   className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 placeholder-gray-400 focus:border-[#556822] focus:outline-none focus:ring-2 focus:ring-[#556822]/20 transition-all font-[Maison_Neue]"
-                  placeholder={t('fields.message.placeholder')}
-                  required
+                  placeholder={contactType === 'professionnel' ? t('pro.messagePlaceholder') : t('fields.message.placeholder')}
+                  required={contactType !== 'professionnel'}
                 />
               </div>
               

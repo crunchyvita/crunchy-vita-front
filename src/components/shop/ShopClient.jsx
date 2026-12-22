@@ -353,6 +353,32 @@ function ProductCard({ product, variants = [], onOpenDetail, onToggleFavorite, i
   );
 }
 
+/** Packs Pros tab: why buy bulk from us (only claims made on the product sheets). */
+const PRO_REASONS = [
+  { key: 'organic', icon: '🌱' },
+  { key: 'pure', icon: '🍓' },
+  { key: 'formats', icon: '📦' },
+  { key: 'uses', icon: '🥣' },
+];
+
+function ProReasons() {
+  const t = useTranslations('Shop.pros.reasons');
+  return (
+    <section className="col-span-full rounded-[2.5rem] bg-white border border-[#E1FBD9] p-8 sm:p-12">
+      <h2 className="text-2xl sm:text-3xl font-black text-[#556822] text-center mb-8">{t('title')}</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {PRO_REASONS.map(({ key, icon }) => (
+          <div key={key} className="rounded-2xl bg-[#F2F8EE] p-6">
+            <div className="text-3xl mb-3" aria-hidden="true">{icon}</div>
+            <h3 className="font-black text-[#556822] mb-2">{t(`${key}.title`)}</h3>
+            <p className="text-sm text-gray-600">{t(`${key}.text`)}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** Packs Pros tab: online 1–2 kg formats above, larger volumes on quote. */
 function ProQuoteBanner({ formats, isEmpty }) {
   const t = useTranslations('Shop.pros');
@@ -787,6 +813,7 @@ function ClientShop({ initialProducts, initialPackages, proFormats = '' }) {
                 ))}
               </div>
             )}
+            {activeTab === 'pros' && proProducts.length > 0 && <ProReasons />}
             {activeTab === 'pros' && (
               <ProQuoteBanner formats={proFormats} isEmpty={proProducts.length === 0} />
             )}

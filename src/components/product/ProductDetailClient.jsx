@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useParams } from 'next/navigation';
-import { useRouter } from '@/navigation';
+import { Link, useRouter } from '@/navigation';
 import { motion } from 'framer-motion';
 import {
   Star, Heart, ShoppingCart, Plus, Minus, Package, Send, MessageSquare,
@@ -27,6 +27,7 @@ import { optimizedImageUrl } from '@/lib/imageUrl';
 import { formatEuros } from '@/lib/shippingThresholds';
 import { getProductSummary } from '@/lib/productSeo';
 import { formatWeight, getWeightGrams } from '@/lib/productVariants';
+import { isProPack } from '@/lib/proPacks';
 
 const normalizeDescriptionLines = (description) => {
   if (typeof description !== 'string') return [];
@@ -810,6 +811,12 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
                   </span>
                 )}
               </div>
+              {/* Unit price (per kg), from the net weight in the product name. */}
+              {getWeightGrams(product) > 0 && productPrice > 0 && (
+                <p className="text-sm text-gray-500 font-['Maison_Neue_Book',sans-serif]">
+                  {t('pricePerKg', { price: formatEuros((productPrice * 1000) / getWeightGrams(product)) })}
+                </p>
+              )}
             </div>
 
             <div>
@@ -934,6 +941,15 @@ export default function ProductDetailClient({ initialProduct = null, relatedSlot
                 </button>
               )}
             </div>
+
+            {isProPack(product) && (
+              <Link
+                href={`/contact?type=pro&product=${encodeURIComponent(productName)}`}
+                className="block w-full rounded-lg border-2 border-[#556822] py-3 text-center font-semibold text-[#556822] hover:bg-[#F2F8EE] transition-colors"
+              >
+                {t('quoteCta')}
+              </Link>
+            )}
 
             {/* Reassurance at the moment of purchase. "Bio" only for products named as organic. */}
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700 font-['Maison_Neue_Book',sans-serif]">

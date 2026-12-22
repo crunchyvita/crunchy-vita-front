@@ -321,6 +321,51 @@
   },
   "Contact": {
     "quoteSubject": "Quote request – Pro Packs",
+    "pro": {
+      "choose": "Choose…",
+      "activity": {
+        "label": "Your business *",
+        "options": {
+          "grocery": "Delicatessen / organic shop",
+          "horeca": "Café, restaurant or hotel",
+          "bakery": "Bakery / pastry shop",
+          "gym": "Gym",
+          "reseller": "Reseller / wholesaler",
+          "other": "Other"
+        }
+      },
+      "siret": {
+        "label": "Company number (optional)",
+        "placeholder": "SIRET or VAT number"
+      },
+      "products": {
+        "label": "Products and sizes *",
+        "placeholder": "E.g. Strawberries 1 kg, Mango 500 g"
+      },
+      "quantity": {
+        "label": "Estimated quantity *",
+        "placeholder": "E.g. 10 × 1 kg bags"
+      },
+      "frequency": {
+        "label": "Frequency *",
+        "options": {
+          "once": "One-off order",
+          "monthly": "Monthly",
+          "quarterly": "Quarterly",
+          "unknown": "To be defined"
+        }
+      },
+      "messageLabel": "Details (optional)",
+      "messagePlaceholder": "Lead times, packaging, delivery…",
+      "summary": {
+        "products": "Products and sizes",
+        "quantity": "Estimated quantity",
+        "frequency": "Frequency"
+      },
+      "errors": {
+        "details": "Please tell us more about your request."
+      }
+    },
     "title": "A question?",
     "titleAccent": "Contact us",
     "subtitle": "Our team is here to answer all your questions about our products and our approach.",
@@ -401,6 +446,25 @@
       "prosSubtitle": "Our freeze-dried fruit in large formats, for professionals and big eaters."
     },
     "pros": {
+      "reasons": {
+        "title": "Why choose CrunchyVita?",
+        "organic": {
+          "title": "Certified organic",
+          "text": "Freeze-dried fruit certified organic (AB)."
+        },
+        "pure": {
+          "title": "100% fruit",
+          "text": "No added sugar, no additives and no preservatives."
+        },
+        "formats": {
+          "title": "From 250 g to bulk",
+          "text": "250 g, 500 g and 1 kg bags can be ordered online; larger volumes on quote."
+        },
+        "uses": {
+          "title": "Endless uses",
+          "text": "As a snack, topping, in pastries, porridge or yoghurt: for delicatessens, cafés, hotels and gyms."
+        }
+      },
       "empty": "Large formats will soon be available online. In the meantime, ask us for a quote.",
       "quoteTitle": "Need a larger volume?",
       "quoteText": "Formats available on quote: {formats}. Get an offer tailored to your volumes.",
@@ -460,6 +524,8 @@
       "allProducts": "All products"
     },
     "descriptionFallback": "No description available.",
+    "pricePerKg": "{price} per kg",
+    "quoteCta": "Need a larger volume? Request a quote",
     "format": "Size",
     "quantity": {
       "label": "Quantity",

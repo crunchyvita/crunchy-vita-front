@@ -321,6 +321,51 @@
   },
   "Contact": {
     "quoteSubject": "Demande de devis – Packs Pros",
+    "pro": {
+      "choose": "Choisir…",
+      "activity": {
+        "label": "Votre activité *",
+        "options": {
+          "grocery": "Épicerie fine / magasin bio",
+          "horeca": "Café, restaurant ou hôtel",
+          "bakery": "Boulangerie / pâtisserie",
+          "gym": "Salle de sport",
+          "reseller": "Revendeur / grossiste",
+          "other": "Autre"
+        }
+      },
+      "siret": {
+        "label": "SIRET (facultatif)",
+        "placeholder": "14 chiffres"
+      },
+      "products": {
+        "label": "Produits et formats souhaités *",
+        "placeholder": "Ex : Fraises 1 kg, Mangue 500 g"
+      },
+      "quantity": {
+        "label": "Quantité estimée *",
+        "placeholder": "Ex : 10 sachets de 1 kg"
+      },
+      "frequency": {
+        "label": "Fréquence *",
+        "options": {
+          "once": "Commande ponctuelle",
+          "monthly": "Tous les mois",
+          "quarterly": "Tous les trimestres",
+          "unknown": "À définir"
+        }
+      },
+      "messageLabel": "Précisions (facultatif)",
+      "messagePlaceholder": "Délais, conditionnement, livraison…",
+      "summary": {
+        "products": "Produits et formats",
+        "quantity": "Quantité estimée",
+        "frequency": "Fréquence"
+      },
+      "errors": {
+        "details": "Merci de préciser votre demande."
+      }
+    },
     "title": "Une question ?",
     "titleAccent": "Contactez-nous",
     "subtitle": "Notre équipe est à votre écoute pour répondre à toutes vos questions sur nos produits et notre démarche.",
@@ -401,6 +446,25 @@
       "prosSubtitle": "Nos fruits lyophilisés en grands formats, pour les professionnels et les gros consommateurs."
     },
     "pros": {
+      "reasons": {
+        "title": "Pourquoi choisir CrunchyVita ?",
+        "organic": {
+          "title": "Certifié bio",
+          "text": "Des fruits lyophilisés certifiés Agriculture Biologique."
+        },
+        "pure": {
+          "title": "100 % fruit",
+          "text": "Sans sucres ajoutés, sans additifs et sans conservateurs."
+        },
+        "formats": {
+          "title": "Du 250 g aux grands volumes",
+          "text": "Les sachets de 250 g, 500 g et 1 kg se commandent en ligne ; les volumes plus importants, sur devis."
+        },
+        "uses": {
+          "title": "Mille usages",
+          "text": "En snack, en topping, en pâtisserie, dans un porridge ou un yaourt : pour épiceries fines, cafés, hôtels et salles de sport."
+        }
+      },
       "empty": "Les grands formats seront bientôt disponibles en ligne. En attendant, demandez-nous un devis.",
       "quoteTitle": "Besoin d'un volume plus important ?",
       "quoteText": "Formats disponibles sur devis : {formats}. Recevez une offre adaptée à vos volumes.",
@@ -460,6 +524,8 @@
       "allProducts": "Tous les produits"
     },
     "descriptionFallback": "Aucune description disponible.",
+    "pricePerKg": "soit {price} le kg",
+    "quoteCta": "Besoin d'un volume plus important ? Demander un devis",
     "format": "Format",
     "quantity": {
       "label": "Quantité",
