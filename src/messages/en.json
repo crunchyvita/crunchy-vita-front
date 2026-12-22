@@ -338,6 +338,10 @@
         "label": "Company number (optional)",
         "placeholder": "SIRET or VAT number"
       },
+      "vat": {
+        "label": "EU VAT number (optional)",
+        "placeholder": "E.g. DE123456789"
+      },
       "products": {
         "label": "Products and sizes *",
         "placeholder": "E.g. Strawberries 1 kg, Mango 500 g"
@@ -455,6 +459,10 @@
         "pure": {
           "title": "100% fruit",
           "text": "No added sugar, no additives and no preservatives."
+        },
+        "esat": {
+          "title": "Packed in France",
+          "text": "All our bags are packed in France by an ESAT, a sheltered-employment workshop: a local, inclusive choice."
         },
         "formats": {
           "title": "From 250 g to bulk",

@@ -338,6 +338,10 @@
         "label": "SIRET (facultatif)",
         "placeholder": "14 chiffres"
       },
+      "vat": {
+        "label": "N° TVA intracommunautaire (facultatif)",
+        "placeholder": "Ex : DE123456789"
+      },
       "products": {
         "label": "Produits et formats souhaités *",
         "placeholder": "Ex : Fraises 1 kg, Mangue 500 g"
@@ -455,6 +459,10 @@
         "pure": {
           "title": "100 % fruit",
           "text": "Sans sucres ajoutés, sans additifs et sans conservateurs."
+        },
+        "esat": {
+          "title": "Conditionné en France",
+          "text": "Tous nos sachets sont conditionnés en France par un ESAT : un choix local et solidaire."
         },
         "formats": {
           "title": "Du 250 g aux grands volumes",

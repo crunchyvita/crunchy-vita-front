@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-const EMPTY_FORM = { name: '', email: '', message: '', subject: '', companyName: '', activity: '', siren: '', products: '', quantity: '', frequency: '' };
+const EMPTY_FORM = { name: '', email: '', message: '', subject: '', companyName: '', activity: '', siren: '', tva: '', products: '', quantity: '', frequency: '' };
 const ACTIVITIES = ['grocery', 'horeca', 'bakery', 'gym', 'reseller', 'other'];
 const FREQUENCIES = ['once', 'monthly', 'quarterly', 'unknown'];
 
@@ -70,6 +70,7 @@ export default function ContactPage() {
         companyName: isPro ? formData.companyName : '',
         activity: isPro && formData.activity ? t(`pro.activity.options.${formData.activity}`) : '',
         siren: isPro ? formData.siren.trim() : '',
+        tva: isPro ? formData.tva.trim().toUpperCase() : '',
         // "devis" is the backend type that keeps activity/SIRET and shows them in the admin inbox.
         contactType: isPro ? 'devis' : contactType,
       };
@@ -186,7 +187,7 @@ export default function ContactPage() {
               
               {contactType === 'professionnel' && (
                 <>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
                     <div>
                       <label htmlFor="activity" className="block mb-3 text-sm font-medium text-gray-700 font-[Maison_Neue]">{t('pro.activity.label')}</label>
                       <select id="activity" name="activity" value={formData.activity} onChange={handleChange} className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 placeholder-gray-400 focus:border-[#556822] focus:outline-none focus:ring-2 focus:ring-[#556822]/20 transition-all font-[Maison_Neue]" required>
@@ -196,9 +197,15 @@ export default function ContactPage() {
                         ))}
                       </select>
                     </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label htmlFor="siren" className="block mb-3 text-sm font-medium text-gray-700 font-[Maison_Neue]">{t('pro.siret.label')}</label>
                       <input id="siren" type="text" name="siren" value={formData.siren} onChange={handleChange} className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 placeholder-gray-400 focus:border-[#556822] focus:outline-none focus:ring-2 focus:ring-[#556822]/20 transition-all font-[Maison_Neue]" placeholder={t('pro.siret.placeholder')} maxLength={20} />
+                    </div>
+                    <div>
+                      <label htmlFor="tva" className="block mb-3 text-sm font-medium text-gray-700 font-[Maison_Neue]">{t('pro.vat.label')}</label>
+                      <input id="tva" type="text" name="tva" value={formData.tva} onChange={handleChange} className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 placeholder-gray-400 focus:border-[#556822] focus:outline-none focus:ring-2 focus:ring-[#556822]/20 transition-all font-[Maison_Neue]" placeholder={t('pro.vat.placeholder')} maxLength={20} />
                     </div>
                   </div>
                   <div>
